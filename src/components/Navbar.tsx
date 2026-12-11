@@ -39,6 +39,9 @@ export default function Navbar() {
           <a href="/#beneficios" onClick={() => setAbierto(false)}>
             Beneficios
           </a>
+          <a href="/#instalaciones" onClick={() => setAbierto(false)}>
+            Instalaciones
+          </a>
           <a href="/#proceso" onClick={() => setAbierto(false)}>
             Inscripcion
           </a>

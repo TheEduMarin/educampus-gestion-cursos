@@ -210,3 +210,10 @@
 }
 .error404 p { color: var(--texto-suave); max-width: 46ch; margin-inline: auto; }
 .error404__acciones { display: flex; gap: 0.7rem; justify-content: center; flex-wrap: wrap; margin-top: 1.4rem; }
+
+/* ---------- Galeria de instalaciones ---------- */
+.instalacion { overflow: hidden; display: flex; flex-direction: column; }
+.instalacion img { width: 100%; height: 190px; object-fit: cover; background: var(--brand-50); }
+.instalacion__cuerpo { padding: 1.1rem 1.25rem 1.3rem; }
+.instalacion h3 { margin-bottom: 0.3rem; }
+.instalacion p { color: var(--texto-suave); font-size: 0.93rem; margin: 0; }

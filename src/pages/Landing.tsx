@@ -7,6 +7,9 @@ import Cargador from "../components/Cargador";
 import Aviso from "../components/Aviso";
 import TarjetaCurso from "../components/TarjetaCurso";
 import ilustracion from "../assets/hero.svg";
+import aula from "../assets/aula.svg";
+import laboratorio from "../assets/laboratorio.svg";
+import biblioteca from "../assets/biblioteca.svg";
 import { listarCursosPublicos } from "../services/cursoService";
 import { normalizarError } from "../services/http";
 import type { Curso } from "../types";
@@ -35,6 +38,30 @@ const BENEFICIOS = [
     titulo: "Docentes en ejercicio",
     texto:
       "Nuestro plantel combina docencia con trabajo activo en la industria del software, los datos y la infraestructura de red.",
+  },
+];
+
+const INSTALACIONES = [
+  {
+    imagen: aula,
+    titulo: "Aulas equipadas",
+    texto:
+      "Doce aulas con proyector, pizarra interactiva y capacidad para treinta estudiantes, distribuidas en dos bloques.",
+    alt: "Aula de clases del instituto con pizarra digital, escritorios para estudiantes y un docente al frente",
+  },
+  {
+    imagen: laboratorio,
+    titulo: "Laboratorios de computo",
+    texto:
+      "Equipos actualizados con los entornos de desarrollo, servidores de practica y conexion dedicada de alta velocidad.",
+    alt: "Laboratorio de computo con dos estaciones de trabajo mostrando codigo y resultados de pruebas en pantalla",
+  },
+  {
+    imagen: biblioteca,
+    titulo: "Biblioteca y sala de estudio",
+    texto:
+      "Acervo tecnico especializado, acceso a bases de datos academicas y espacios de trabajo individual y grupal.",
+    alt: "Biblioteca del instituto con estanterias de libros tecnicos y una mesa de lectura ocupada por un estudiante",
   },
 ];
 
@@ -153,7 +180,33 @@ export default function Landing() {
         </div>
       </section>
 
-      {/* Seccion 3: catalogo consumido desde la API */}
+      {/* Seccion 3: instalaciones */}
+      <section className="seccion" id="instalaciones" aria-labelledby="titulo-instalaciones">
+        <div className="contenedor">
+          <header className="seccion__encabezado">
+            <p className="seccion__eyebrow">Infraestructura</p>
+            <h2 id="titulo-instalaciones">Espacios pensados para aprender haciendo</h2>
+            <p className="seccion__texto">
+              Nuestra sede en Cochabamba combina aulas, laboratorios y espacios de estudio
+              disponibles para todos los estudiantes matriculados.
+            </p>
+          </header>
+
+          <div className="rejilla rejilla--3">
+            {INSTALACIONES.map((instalacion) => (
+              <article className="tarjeta instalacion" key={instalacion.titulo}>
+                <img src={instalacion.imagen} width={400} height={260} alt={instalacion.alt} loading="lazy" />
+                <div className="instalacion__cuerpo">
+                  <h3>{instalacion.titulo}</h3>
+                  <p>{instalacion.texto}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Seccion 4: catalogo consumido desde la API */}
       <section className="seccion" id="cursos" aria-labelledby="titulo-cursos">
         <div className="contenedor">
           <header className="seccion__encabezado">
@@ -178,7 +231,7 @@ export default function Landing() {
         </div>
       </section>
 
-      {/* Seccion 4: proceso de inscripcion */}
+      {/* Seccion 5: proceso de inscripcion */}
       <section className="seccion seccion--alterna" id="proceso" aria-labelledby="titulo-proceso">
         <div className="contenedor">
           <header className="seccion__encabezado">
