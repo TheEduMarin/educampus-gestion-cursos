@@ -1,0 +1,652 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Informe Técnico — Sistema de Gestión de Cursos</title>
+<style>
+  @page { size: A4; margin: 2.54cm; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Times New Roman", Times, serif;
+    font-size: 12pt; line-height: 1.15; color: #212529; margin: 0;
+  }
+  p { margin: 0 0 10pt; text-align: justify; }
+  h1 { font-size: 12pt; font-weight: bold; text-transform: uppercase; margin: 18pt 0 10pt; page-break-after: avoid; }
+  h2 { font-size: 12pt; font-weight: bold; margin: 14pt 0 8pt; page-break-after: avoid; }
+  h3 { font-size: 12pt; font-weight: bold; font-style: italic; margin: 12pt 0 6pt; page-break-after: avoid; }
+  ul, ol { margin: 0 0 10pt; padding-left: 20pt; }
+  li { margin-bottom: 4pt; text-align: justify; }
+  table { width: 100%; border-collapse: collapse; margin: 6pt 0 12pt; font-size: 10pt; page-break-inside: avoid; }
+  th, td { border: 1px solid #000; padding: 3pt 5pt; text-align: left; vertical-align: top; }
+  th { background: #dce6f1; font-weight: bold; }
+  code { font-family: "Courier New", monospace; font-size: 10.5pt; }
+  pre { font-family: "Courier New", monospace; font-size: 9pt; line-height: 1.25;
+        border: 1px solid #999; background: #f5f5f5; padding: 6pt 8pt; margin: 6pt 0 12pt;
+        white-space: pre; overflow: hidden; page-break-inside: avoid; }
+  .portada { height: 24.2cm; display: flex; flex-direction: column; align-items: center;
+             text-align: center; page-break-after: always; }
+  .portada img { width: 12cm; height: auto; margin-bottom: 1.6cm; }
+  .dep { font-weight: bold; color: #0b5394; margin: 0; }
+  .espacio-xl { height: 3.4cm; }
+  .espacio-l { height: 2.2cm; }
+  .espacio-m { height: 1.1cm; }
+  .titulo-trabajo { font-weight: bold; margin: 0; }
+  .subtitulo-trabajo { margin: 0; }
+  .autor { font-weight: bold; margin: 0; }
+  .lugar { margin: 0; }
+  .portada p { text-align: center; }
+  .salto { page-break-before: always; }
+  .figura { text-align: center; margin: 8pt 0 3pt; page-break-inside: avoid; }
+  .figura img { max-width: 100%; border: 1px solid #999; }
+  .figura--larga img { max-height: 19cm; width: auto; }
+  .figura--movil { display: flex; gap: 10pt; justify-content: center; }
+  .figura--movil img { max-height: 15cm; width: auto; }
+  .pie-figura { font-size: 10pt; text-align: center; margin: 0 0 12pt; }
+  .nota { border: 1px solid #000; padding: 6pt 8pt; margin: 8pt 0 12pt; font-size: 11pt; page-break-inside: avoid; }
+  .indice td { border: none; padding: 1pt 0; font-size: 12pt; }
+  .indice td:last-child { text-align: right; }
+</style>
+</head>
+<body>
+
+<!-- ============== PORTADA ============== -->
+<section class="portada">
+  <img src="logo-ucb.png" alt="Universidad Católica Boliviana San Pablo">
+  <p class="dep">Departamento de Ingeniería y Ciencias Exactas</p>
+  <p class="dep">Carrera de Ingeniería de Sistemas</p>
+
+  <div class="espacio-xl"></div>
+
+  <p class="titulo-trabajo">INFORME TÉCNICO</p>
+  <p class="titulo-trabajo">Sistema de Gestión de Cursos “EduCampus”</p>
+  <div class="espacio-m"></div>
+  <p class="subtitulo-trabajo">Desarrollo de una Aplicación Web Frontend Moderna</p>
+  <p class="subtitulo-trabajo">utilizando React, TypeScript, JWT y Consumo de APIs REST</p>
+  <div class="espacio-m"></div>
+  <p class="subtitulo-trabajo">Proyecto Final — Tecnologías Web II (SIS-215)</p>
+  <p class="subtitulo-trabajo">Rubro asignado N.º 3: Gestión de Cursos</p>
+
+  <div class="espacio-l"></div>
+
+  <p class="autor">Eduardo Marín Espinoza</p>
+
+  <div class="espacio-xl"></div>
+
+  <p class="lugar">Cochabamba – Bolivia</p>
+  <p class="lugar">Diciembre de 2026</p>
+</section>
+
+<!-- ============== ÍNDICE ============== -->
+<h1>Índice</h1>
+<table class="indice">
+  <tr><td>1. Introducción</td><td>3</td></tr>
+  <tr><td>2. Objetivos</td><td>3</td></tr>
+  <tr><td>3. Tecnologías utilizadas</td><td>4</td></tr>
+  <tr><td>4. Arquitectura del sistema</td><td>5</td></tr>
+  <tr><td>5. Descripción de componentes</td><td>8</td></tr>
+  <tr><td>6. Capturas de pantalla</td><td>10</td></tr>
+  <tr><td>7. Evidencias de despliegue</td><td>12</td></tr>
+  <tr><td>8. Conclusiones</td><td>14</td></tr>
+</table>
+
+<h2>Datos del proyecto</h2>
+<table>
+  <tr><th style="width:32%">Asignatura</th><td>Tecnologías Web II (SIS-215)</td></tr>
+  <tr><th>Rubro asignado</th><td>N.º 3 — Gestión de Cursos</td></tr>
+  <tr><th>Funcionalidad principal</th><td>Administración de cursos, estudiantes e inscripciones</td></tr>
+  <tr><th>Estudiante</th><td>Marín Espinoza Eduardo</td></tr>
+  <tr><th>Modalidad</th><td>Individual</td></tr>
+  <tr><th>Aplicación desplegada</th><td>https://educampus-gestion-cursos.vercel.app</td></tr>
+  <tr><th>Repositorio</th><td>https://github.com/TheEduMarin/educampus-gestion-cursos</td></tr>
+  <tr><th>Fecha de entrega</th><td>11 de diciembre de 2026</td></tr>
+</table>
+
+<!-- ============== 1. INTRODUCCIÓN ============== -->
+<h1 class="salto">1. Introducción</h1>
+<p>
+  El presente informe documenta el desarrollo de <strong>EduCampus</strong>, una aplicación web
+  frontend construida para administrar la oferta académica de un instituto tecnológico. El sistema
+  corresponde al rubro número 3 asignado para el proyecto final de la asignatura Tecnologías Web II:
+  la administración de cursos, estudiantes e inscripciones.
+</p>
+<p>
+  La aplicación responde a un problema concreto del ámbito académico. Las instituciones de formación
+  técnica suelen gestionar su oferta de cursos en planillas desconectadas entre sí, lo que dificulta
+  conocer cuántos cupos quedan disponibles en un curso determinado, qué estudiantes confirmaron su
+  inscripción o qué módulos se encuentran publicados para el público general. EduCampus centraliza
+  estas tres entidades en una única plataforma, compuesta por un sitio público que presenta la oferta
+  académica y un entorno privado donde el área académica realiza el mantenimiento de la información.
+</p>
+<p>
+  Desde el punto de vista técnico, el proyecto integra los contenidos desarrollados durante la
+  asignatura: construcción de interfaces mediante componentes reutilizables en React, tipado estático
+  con TypeScript, enrutamiento declarativo del lado del cliente, consumo de servicios REST,
+  autenticación basada en tokens JWT, control de acceso diferenciado por roles de usuario, validación
+  de formularios, diseño responsivo, accesibilidad, optimización para motores de búsqueda y
+  despliegue en la nube.
+</p>
+
+<h2>1.1 Alcance</h2>
+<p>
+  El sistema implementa tres entidades relacionadas entre sí. La entidad <strong>cursos</strong>
+  constituye la entidad principal y dispone de un ciclo completo de creación, lectura, actualización
+  y eliminación. La entidad <strong>estudiantes</strong> mantiene el registro de las personas
+  matriculadas en la institución. La entidad <strong>inscripciones</strong> vincula las dos anteriores
+  e incorpora reglas de negocio propias: impide el registro de inscripciones duplicadas y bloquea la
+  operación cuando un curso alcanzó su cupo máximo.
+</p>
+<p>
+  Queda fuera del alcance del presente proyecto la administración de usuarios desde la interfaz
+  gráfica, así como la implementación de una base de datos persistente, aspectos que se detallan en
+  las conclusiones como líneas de trabajo futuro.
+</p>
+
+<!-- ============== 2. OBJETIVOS ============== -->
+<h1>2. Objetivos</h1>
+
+<h2>2.1 Objetivo general</h2>
+<p>
+  Desarrollar y desplegar una aplicación web frontend funcional para la gestión de cursos,
+  estudiantes e inscripciones, construida con React y TypeScript, que consuma una API REST propia con
+  autenticación mediante JSON Web Tokens y control de acceso diferenciado por roles de usuario.
+</p>
+
+<h2>2.2 Objetivos específicos</h2>
+<ol>
+  <li>Estructurar el proyecto bajo una arquitectura por capas que separe componentes, páginas, servicios, rutas, tipos y recursos estáticos.</li>
+  <li>Implementar un esquema de navegación que contemple página de presentación con secciones informativas, página de inicio de sesión, entorno de administración, página de visualización para el rol invitado y página de error 404.</li>
+  <li>Construir una API REST que exponga las cuatro operaciones HTTP principales sobre la entidad de cursos.</li>
+  <li>Implementar autenticación mediante token JWT, con persistencia de sesión, revalidación al recargar la aplicación y cierre de sesión.</li>
+  <li>Diferenciar los permisos de los roles administrador e invitado tanto en la interfaz de usuario como en el servidor.</li>
+  <li>Validar los formularios en el cliente y en el servidor, mostrando mensajes de error comprensibles junto a cada campo afectado.</li>
+  <li>Garantizar que la interfaz se adapte correctamente a dispositivos móviles, tabletas y computadoras de escritorio.</li>
+  <li>Aplicar criterios de accesibilidad y de optimización para motores de búsqueda.</li>
+  <li>Publicar la aplicación en la plataforma Vercel con una URL operativa.</li>
+</ol>
+
+<!-- ============== 3. TECNOLOGÍAS ============== -->
+<h1 class="salto">3. Tecnologías utilizadas</h1>
+<table>
+  <thead><tr><th style="width:22%">Tecnología</th><th style="width:12%">Versión</th><th>Función dentro del proyecto</th></tr></thead>
+  <tbody>
+    <tr><td>React</td><td>18.3</td><td>Biblioteca base para la construcción de la interfaz mediante componentes y manejo de estado.</td></tr>
+    <tr><td>TypeScript</td><td>5.6</td><td>Tipado estático del dominio, de las respuestas de la API y de las propiedades de cada componente.</td></tr>
+    <tr><td>Vite</td><td>5.4</td><td>Servidor de desarrollo con recarga en caliente y empaquetador de producción.</td></tr>
+    <tr><td>React Router</td><td>6.28</td><td>Enrutamiento del lado del cliente, redirecciones y protección de rutas privadas.</td></tr>
+    <tr><td>Axios</td><td>1.7</td><td>Cliente HTTP con interceptores para adjuntar el token y normalizar los errores.</td></tr>
+    <tr><td>Express</td><td>4.21</td><td>Enrutador de la API REST, ejecutado como función serverless.</td></tr>
+    <tr><td>jsonwebtoken</td><td>9.0</td><td>Firma y verificación de tokens JWT mediante el algoritmo HS256.</td></tr>
+    <tr><td>CSS propio</td><td>—</td><td>Sistema de diseño basado en variables personalizadas, sin framework externo.</td></tr>
+    <tr><td>Git y GitHub</td><td>—</td><td>Control de versiones y repositorio remoto público.</td></tr>
+    <tr><td>Vercel</td><td>—</td><td>Plataforma de despliegue del frontend y de la API en un mismo proyecto.</td></tr>
+  </tbody>
+</table>
+
+<h2>3.1 Justificación de las decisiones técnicas</h2>
+<p>
+  Se optó por emplear <strong>CSS propio con variables personalizadas</strong> en lugar de un
+  framework de estilos. La decisión responde a un requisito explícito del enunciado: la interfaz del
+  entorno de administración debe ser coherente con los colores y estilos utilizados en la página de
+  presentación. Al definir un único conjunto de variables de diseño —paleta de colores, radios de
+  borde, sombras y tipografía— en el archivo <code>src/styles/index.css</code>, ambas zonas de la
+  aplicación comparten por construcción la misma identidad visual.
+</p>
+<p>
+  La <strong>API fue desarrollada específicamente para este proyecto</strong> y se despliega como
+  función serverless dentro del mismo proyecto de Vercel. Esta arquitectura evita los problemas de
+  CORS entre dominios distintos, elimina la necesidad de administrar un servidor independiente y
+  permite que una sola URL sirva tanto la aplicación como sus servicios.
+</p>
+<p>
+  El enrutador de la API se declara mediante un objeto <code>Router</code> de Express montado
+  simultáneamente en la raíz y en el prefijo <code>/api</code>. Esta decisión hace que el mismo
+  código funcione tanto si la plataforma conserva la ruta original de la petición como si la recorta
+  durante la reescritura interna, eliminando una dependencia frágil respecto del comportamiento del
+  proveedor de despliegue.
+</p>
+
+<!-- ============== 4. ARQUITECTURA ============== -->
+<h1 class="salto">4. Arquitectura del sistema</h1>
+
+<h2>4.1 Visión general</h2>
+<p>
+  La aplicación sigue una arquitectura cliente-servidor de tres capas. El navegador ejecuta la
+  aplicación React, que se comunica mediante HTTP con una API REST; esta última valida las
+  peticiones, verifica el token y los permisos del solicitante, y opera finalmente sobre el almacén
+  de datos.
+</p>
+<pre>
+   NAVEGADOR                        VERCEL                        DATOS
++------------------+        +----------------------+      +------------------+
+|  Aplicacion      |        |  Funcion serverless  |      |  Almacen de      |
+|  React + TS      |        |  Express + TS        |      |  datos           |
+|                  |        |                      |      |                  |
+|  pages/          |  HTTP  |  Middleware JWT      |      |  usuarios        |
+|  components/     | -----> |  Middleware de rol   | ---> |  cursos          |
+|  context/        |  JSON  |  Validacion          |      |  estudiantes     |
+|  services/ ------+--------|  Rutas REST          |      |  inscripciones   |
+|  routes/         | <----- |                      | <--- |                  |
++------------------+  JSON  +----------------------+      +------------------+
+      Axios                   Authorization: Bearer
+   + interceptores                  &lt;token JWT&gt;
+</pre>
+
+<h2>4.2 Estructura de carpetas</h2>
+<p>
+  La organización del código responde a la estructura mínima exigida por el enunciado, que requiere
+  la existencia de las carpetas <code>components</code>, <code>pages</code>, <code>services</code>,
+  <code>routes</code>, <code>types</code> y <code>assets</code>.
+</p>
+<pre>
+proyectofinal/
++-- api/                        Backend ejecutado como funcion serverless
+|   +-- _lib/
+|   |   +-- app.ts              Definicion de todas las rutas REST
+|   |   +-- auth.ts             Firma de JWT y middlewares de autorizacion
+|   |   +-- db.ts               Almacen de datos y datos de siembra
+|   |   +-- validacion.ts       Validadores reutilizables del servidor
+|   |   +-- types.ts            Interfaces del modelo de datos
+|   +-- index.ts                Punto de entrada en Vercel
+|   +-- dev-server.ts           Servidor Express para desarrollo local
+|
++-- public/                     Recursos servidos sin procesar
+|   +-- favicon.svg
+|   +-- og-educampus.svg        Imagen para Open Graph
+|   +-- robots.txt
+|   +-- sitemap.xml
+|
++-- src/
+|   +-- assets/                 Ilustraciones SVG importadas por el bundler
+|   +-- components/             Dieciseis componentes reutilizables
+|   +-- context/                AuthContext y NotificacionContext
+|   +-- hooks/                  useAuth y useNotificacion
+|   +-- pages/                  Landing, Login, Catalogo, NoEncontrado
+|   |   +-- admin/              Resumen, Cursos, Estudiantes, Inscripciones
+|   +-- routes/                 AppRoutes, RutaProtegida y catalogo de rutas
+|   +-- services/               Un modulo por recurso de la API
+|   +-- styles/                 index, componentes y layout
+|   +-- types/                  Interfaces del dominio
+|   +-- utils/                  Formato de moneda y fechas
+|
++-- vercel.json                 Reglas de reescritura del despliegue
++-- vite.config.ts              Configuracion y proxy de desarrollo
+</pre>
+
+<h2>4.3 Modelo de datos</h2>
+<table>
+  <thead><tr><th style="width:20%">Entidad</th><th>Campos</th></tr></thead>
+  <tbody>
+    <tr><td><strong>usuarios</strong></td><td>id, usuario, nombre, password (SHA-1), rol</td></tr>
+    <tr><td><strong>cursos</strong></td><td>id, nombre, descripcion, categoria, modalidad, duracionHoras, cupo, precio, docente, fechaInicio, publicado</td></tr>
+    <tr><td><strong>estudiantes</strong></td><td>id, nombres, apellidos, email, telefono, semestre</td></tr>
+    <tr><td><strong>inscripciones</strong></td><td>id, cursoId, estudianteId, fecha, estado</td></tr>
+  </tbody>
+</table>
+<p>
+  Las inscripciones establecen una relación de muchos a muchos entre cursos y estudiantes. Al
+  eliminar un curso o un estudiante, la API elimina en cascada las inscripciones asociadas, evitando
+  así la permanencia de registros huérfanos en el sistema.
+</p>
+
+<h2>4.4 Endpoints de la API REST</h2>
+<table>
+  <thead><tr><th style="width:14%">Método</th><th style="width:34%">Ruta</th><th>Acceso y comportamiento</th></tr></thead>
+  <tbody>
+    <tr><td>POST</td><td>/api/auth/login</td><td>Público. Devuelve el token JWT y los datos del usuario.</td></tr>
+    <tr><td>GET</td><td>/api/auth/verify</td><td>Requiere token. Revalida la sesión al recargar la aplicación.</td></tr>
+    <tr><td>POST</td><td>/api/auth/logout</td><td>Requiere token. Cierra la sesión del usuario.</td></tr>
+    <tr><td>GET</td><td>/api/cursos/publicos</td><td>Público. Alimenta el catálogo de la página de presentación.</td></tr>
+    <tr><td>GET</td><td>/api/cursos</td><td>Roles admin e invitado. Devuelve la lista completa de cursos.</td></tr>
+    <tr><td>POST</td><td>/api/cursos</td><td>Solo admin. Crea un curso y responde con código 201.</td></tr>
+    <tr><td>PUT</td><td>/api/cursos/:id</td><td>Solo admin. Reemplaza los datos del curso indicado.</td></tr>
+    <tr><td>DELETE</td><td>/api/cursos/:id</td><td>Solo admin. Elimina el curso y sus inscripciones.</td></tr>
+    <tr><td>GET</td><td>/api/estudiantes</td><td>Roles admin e invitado.</td></tr>
+    <tr><td>POST, PUT, DELETE</td><td>/api/estudiantes[/:id]</td><td>Solo admin.</td></tr>
+    <tr><td>GET</td><td>/api/inscripciones</td><td>Roles admin e invitado.</td></tr>
+    <tr><td>POST, PUT, DELETE</td><td>/api/inscripciones[/:id]</td><td>Solo admin.</td></tr>
+  </tbody>
+</table>
+<p>
+  Las rutas de escritura responden con código <strong>403</strong> cuando el rol del solicitante no
+  es administrador, y con código <strong>422</strong> acompañado de un objeto <code>errores</code>
+  indexado por campo cuando la validación de los datos falla.
+</p>
+
+<h2>4.5 Flujo de autenticación mediante JWT</h2>
+<ol>
+  <li>El usuario envía sus credenciales desde el formulario de inicio de sesión.</li>
+  <li>El servidor localiza el usuario, compara el resumen SHA-1 de la contraseña recibida y, si coincide, firma un token HS256 con una vigencia de dos horas.</li>
+  <li>El cliente almacena el token en <code>localStorage</code> y actualiza el contexto global de sesión.</li>
+  <li>Un interceptor de Axios adjunta la cabecera <code>Authorization: Bearer &lt;token&gt;</code> a cada petición saliente.</li>
+  <li>Al recargar la página, el proveedor <code>AuthProvider</code> invoca el endpoint <code>/api/auth/verify</code>: la sesión no se da por válida por el solo hecho de existir un token en el navegador, sino que se confirma contra el servidor.</li>
+  <li>Si el servidor responde con código 401, un interceptor de respuesta descarta el token y la aplicación redirige al inicio de sesión.</li>
+  <li>El cierre de sesión elimina el token almacenado y limpia el estado global.</li>
+</ol>
+<pre>
+// api/_lib/auth.ts - middleware que protege las rutas privadas
+export function requiereAuth(req, res, next) {
+  const cabecera = req.headers.authorization ?? "";
+  if (!cabecera.startsWith("Bearer ")) {
+    return res.status(401).json({ success: false, message: "Token requerido" });
+  }
+  try {
+    const payload = jwt.verify(cabecera.slice(7), JWT_SECRET, { issuer: JWT_ISSUER });
+    req.usuario = payload.user;
+    return next();
+  } catch {
+    return res.status(401).json({ success: false, message: "Token invalido o expirado" });
+  }
+}
+</pre>
+
+<h2>4.6 Control de acceso por roles</h2>
+<p>El sistema implementa dos roles con permisos claramente diferenciados.</p>
+<table>
+  <thead><tr><th style="width:40%">Acción</th><th style="width:30%">Administrador</th><th style="width:30%">Invitado</th></tr></thead>
+  <tbody>
+    <tr><td>Iniciar sesión</td><td>Permitido</td><td>Permitido</td></tr>
+    <tr><td>Visualizar registros</td><td>Permitido</td><td>Permitido</td></tr>
+    <tr><td>Crear registros</td><td>Permitido</td><td>No permitido</td></tr>
+    <tr><td>Modificar registros</td><td>Permitido</td><td>No permitido</td></tr>
+    <tr><td>Eliminar registros</td><td>Permitido</td><td>No permitido</td></tr>
+    <tr><td>Administrar usuarios</td><td>Permitido</td><td>No permitido</td></tr>
+  </tbody>
+</table>
+<p>
+  La restricción se aplica en tres niveles independientes. En el <strong>menú lateral</strong>, los
+  enlaces de administración se filtran según el rol activo, de modo que el usuario invitado no
+  visualiza los accesos a cursos, estudiantes ni inscripciones. En las <strong>rutas</strong>, el
+  componente <code>RutaProtegida</code> recibe la lista de roles autorizados y redirige a quien no
+  la cumple. En el <strong>servidor</strong>, el middleware <code>requiereRol("admin")</code>
+  responde con código 403 ante cualquier intento de escritura efectuado por un usuario invitado.
+</p>
+<div class="nota">
+  <strong>Observación sobre la validación duplicada.</strong> Ocultar un botón en la interfaz
+  constituye una mejora de la experiencia de usuario, no una medida de seguridad: cualquier persona
+  puede enviar una petición directamente a la API utilizando una herramienta como <code>curl</code>.
+  Por esta razón, la decisión final respecto de quién puede escribir se toma siempre del lado del
+  servidor.
+</div>
+
+<!-- ============== 5. COMPONENTES ============== -->
+<h1 class="salto">5. Descripción de componentes</h1>
+
+<h2>5.1 Componentes de estructura</h2>
+<table>
+  <thead><tr><th style="width:26%">Componente</th><th>Responsabilidad</th></tr></thead>
+  <tbody>
+    <tr><td><code>LayoutPublico</code></td><td>Envuelve las páginas públicas con la cabecera, el pie de página y un enlace de salto al contenido principal.</td></tr>
+    <tr><td><code>LayoutPanel</code></td><td>Estructura del entorno privado. Construye el menú lateral a partir del rol activo y muestra el usuario con su etiqueta de rol.</td></tr>
+    <tr><td><code>Navbar</code></td><td>Cabecera pública con menú colapsable en pantallas pequeñas, controlado mediante el atributo <code>aria-expanded</code>.</td></tr>
+    <tr><td><code>Footer</code></td><td>Pie institucional con datos de contacto expresados en etiquetas semánticas.</td></tr>
+    <tr><td><code>Marca</code></td><td>Identidad visual reutilizada en la cabecera, el panel y el pie de página.</td></tr>
+  </tbody>
+</table>
+
+<h2>5.2 Componentes de formulario</h2>
+<p>
+  El archivo <code>Campo.tsx</code> agrupa una familia de controles —<code>CampoTexto</code>,
+  <code>CampoNumero</code>, <code>CampoArea</code>, <code>CampoSelect</code> y
+  <code>CampoCheck</code>— que comparten un mismo contenedor. Dicho contenedor asocia la etiqueta al
+  control mediante el atributo <code>htmlFor</code>, marca los campos inválidos con
+  <code>aria-invalid</code> y enlaza el mensaje de error con <code>aria-describedby</code>, de manera
+  que un lector de pantalla lo anuncia al enfocar el campo. Centralizar este comportamiento evita
+  repetirlo en cada formulario y garantiza que todos los campos del sistema se comporten de forma
+  homogénea.
+</p>
+<pre>
+// Atributos de accesibilidad compartidos por todos los controles
+function accesibilidad({ id, error, ayuda }: PropsBase) {
+  return {
+    id,
+    "aria-invalid": error ? true : undefined,
+    "aria-describedby": error ? `${id}-error` : ayuda ? `${id}-ayuda` : undefined,
+  } as const;
+}
+</pre>
+
+<h2>5.3 Componentes de interacción</h2>
+<table>
+  <thead><tr><th style="width:26%">Componente</th><th>Responsabilidad</th></tr></thead>
+  <tbody>
+    <tr><td><code>Modal</code></td><td>Diálogo accesible: se cierra con la tecla Escape, bloquea el desplazamiento del fondo, lleva el foco al primer control y lo devuelve al cerrarse.</td></tr>
+    <tr><td><code>ConfirmarDialogo</code></td><td>Confirmación previa a toda operación de borrado, construida sobre el componente <code>Modal</code>.</td></tr>
+    <tr><td><code>Notificaciones</code></td><td>Pila de mensajes flotantes de éxito y error, publicada en una región <code>aria-live</code>.</td></tr>
+    <tr><td><code>Aviso</code></td><td>Mensaje en línea para errores de formulario o información contextual.</td></tr>
+    <tr><td><code>Cargador</code></td><td>Indicador de carga con atributo <code>role="status"</code>.</td></tr>
+    <tr><td><code>TarjetaCurso</code></td><td>Presentación de un curso; se reutiliza en la página pública y en el catálogo privado.</td></tr>
+    <tr><td><code>Seo</code></td><td>Actualiza título, meta description, Open Graph, Twitter Card y enlace canónico en cada cambio de página.</td></tr>
+  </tbody>
+</table>
+
+<h2>5.4 Gestión del estado global</h2>
+<p>
+  El contexto <code>AuthContext</code> concentra todo lo relativo a la sesión: el usuario activo, el
+  indicador de carga inicial, las funciones de inicio y cierre de sesión y el comprobador de roles.
+  El hook <code>useAuth</code> expone dicho contexto de forma tipada y lanza un error explícito si se
+  utiliza fuera del proveedor correspondiente, lo que convierte un fallo silencioso en un error
+  visible durante el desarrollo. El contexto <code>NotificacionContext</code> cumple la misma función
+  para los mensajes de éxito y error, evitando que cada página implemente su propio sistema de
+  avisos.
+</p>
+
+<h2>5.5 Capa de servicios</h2>
+<p>
+  La carpeta <code>services/</code> aísla el acceso a la red. Ningún componente invoca directamente a
+  Axios: todos pasan por una función con nombre descriptivo y tipo de retorno explícito, como
+  <code>crearCurso(datos): Promise&lt;Curso&gt;</code>. El módulo <code>http.ts</code> define la
+  instancia compartida de Axios junto con sus dos interceptores y la función
+  <code>normalizarError</code>, que convierte cualquier fallo —de red, de validación o de
+  autorización— en un objeto uniforme que la interfaz sabe interpretar.
+</p>
+<pre>
+// src/services/http.ts - normalizacion de errores
+export function normalizarError(error: unknown): ErrorApi {
+  if (axios.isAxiosError&lt;CuerpoError&gt;(error)) {
+    if (!error.response) {
+      return { mensaje: "No se pudo contactar con el servidor. Revisa tu conexion." };
+    }
+    return {
+      mensaje: error.response.data?.message ?? "Ocurrio un error inesperado",
+      estado: error.response.status,
+      errores: error.response.data?.errores,
+    };
+  }
+  return { mensaje: "Ocurrio un error inesperado" };
+}
+</pre>
+
+<h2>5.6 Validación de formularios</h2>
+<p>
+  La validación opera en dos niveles. En el <strong>cliente</strong>, cada formulario ejecuta su
+  propia función <code>validar</code> antes de enviar la petición, lo que ofrece una respuesta
+  inmediata al usuario y evita viajes innecesarios al servidor. En el <strong>servidor</strong>, el
+  módulo <code>validacion.ts</code> repite las mismas comprobaciones y devuelve un código 422
+  acompañado de un objeto <code>errores</code> indexado por campo. La interfaz fusiona ambas fuentes
+  y presenta el mensaje correspondiente junto al campo afectado.
+</p>
+<table>
+  <thead><tr><th style="width:24%">Tipo de regla</th><th>Ejemplos aplicados en el sistema</th></tr></thead>
+  <tbody>
+    <tr><td>Campo obligatorio</td><td>Todos los campos de los formularios de curso, estudiante e inscripción.</td></tr>
+    <tr><td>Longitud mínima</td><td>Nombre del curso: 5 caracteres. Descripción: 20 caracteres. Contraseña: 6 caracteres.</td></tr>
+    <tr><td>Longitud máxima</td><td>Nombre del curso: 150 caracteres. Descripción: 500 caracteres.</td></tr>
+    <tr><td>Formato de ingreso</td><td>Correo electrónico, teléfono de 7 a 15 dígitos, fecha en formato AAAA-MM-DD, usuario sin espacios.</td></tr>
+    <tr><td>Rango numérico</td><td>Duración y cupo entre 1 y 500. Precio no negativo.</td></tr>
+    <tr><td>Reglas de negocio</td><td>Correo de estudiante único, prohibición de inscripciones duplicadas y control de cupo máximo por curso.</td></tr>
+  </tbody>
+</table>
+
+<!-- ============== 6. CAPTURAS ============== -->
+<h1 class="salto">6. Capturas de pantalla</h1>
+
+<div class="figura figura--larga"><img src="capturas/01-landing.png" alt="Figura 1"></div>
+<p class="pie-figura">Figura 1. Página de presentación: sección principal, beneficios, instalaciones y catálogo de cursos obtenido desde la API.</p>
+<div class="figura"><img src="capturas/02-login-validacion.png" alt="Figura 2"></div>
+<p class="pie-figura">Figura 2. Formulario de inicio de sesión mostrando los mensajes de validación junto a cada campo.</p>
+<div class="figura"><img src="capturas/03-admin-resumen.png" alt="Figura 3"></div>
+<p class="pie-figura">Figura 3. Panel del administrador: resumen con los indicadores generales y la ocupación por curso.</p>
+<div class="figura"><img src="capturas/04-admin-cursos.png" alt="Figura 4"></div>
+<p class="pie-figura">Figura 4. Gestión de cursos: tabla con búsqueda, filtro por modalidad y acciones de edición y eliminación.</p>
+<div class="figura"><img src="capturas/05-modal-nuevo-curso.png" alt="Figura 5"></div>
+<p class="pie-figura">Figura 5. Formulario de alta de curso dentro del diálogo modal.</p>
+<div class="figura"><img src="capturas/06-modal-validacion.png" alt="Figura 6"></div>
+<p class="pie-figura">Figura 6. Validación del formulario de curso: mensajes de error visibles junto a cada campo afectado.</p>
+<div class="figura"><img src="capturas/07-confirmar-borrado.png" alt="Figura 7"></div>
+<p class="pie-figura">Figura 7. Diálogo de confirmación previo a la eliminación de un registro.</p>
+<div class="figura"><img src="capturas/08-admin-inscripciones.png" alt="Figura 8"></div>
+<p class="pie-figura">Figura 8. Gestión de inscripciones: relación entre estudiantes y cursos con su estado.</p>
+<div class="figura"><img src="capturas/09-admin-estudiantes.png" alt="Figura 9"></div>
+<p class="pie-figura">Figura 9. Gestión de estudiantes registrados en el instituto.</p>
+<div class="figura"><img src="capturas/10-invitado-catalogo.png" alt="Figura 10"></div>
+<p class="pie-figura">Figura 10. Sesión del rol invitado: aviso de solo lectura y menú lateral sin accesos de administración.</p>
+<div class="figura"><img src="capturas/11-error-404.png" alt="Figura 11"></div>
+<p class="pie-figura">Figura 11. Página de error 404 para rutas no declaradas en el enrutador.</p>
+<div class="figura figura--movil"><img src="capturas/12-movil-landing.png" alt="Figura 12a"><img src="capturas/13-movil-panel.png" alt="Figura 12b"></div>
+<p class="pie-figura">Figura 12. Comportamiento responsivo en pantalla de teléfono móvil: página de presentación y panel de administración.</p>
+
+<!-- ============== 7. DESPLIEGUE ============== -->
+<h1 class="salto">7. Evidencias de despliegue</h1>
+
+<h2>7.1 Repositorio de código</h2>
+<p>El código fuente se encuentra versionado con Git y publicado en GitHub:</p>
+<pre>https://github.com/TheEduMarin/educampus-gestion-cursos</pre>
+
+<h2>7.2 Aplicación publicada</h2>
+<p>La aplicación está desplegada en Vercel y su URL permanece operativa:</p>
+<pre>https://educampus-gestion-cursos.vercel.app</pre>
+
+<h2>7.3 Configuración del despliegue</h2>
+<p>
+  Vercel detecta Vite como framework y publica el contenido de la carpeta <code>dist/</code> como
+  sitio estático. El archivo <code>vercel.json</code> define dos reglas de reescritura: la primera
+  dirige todas las peticiones que comienzan por <code>/api</code> hacia la función serverless, y la
+  segunda devuelve <code>index.html</code> para cualquier otra ruta, de modo que el enrutador del
+  lado del cliente pueda resolverla. Sin esta segunda regla, recargar una ruta como
+  <code>/panel/cursos</code> produciría un error 404 generado por el servidor.
+</p>
+<pre>
+{
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api" },
+    { "source": "/(.*)",     "destination": "/index.html" }
+  ]
+}
+</pre>
+
+<p>
+  La siguiente salida de la interfaz de línea de comandos de Vercel confirma que el despliegue de
+  producción se encuentra en estado «Ready»:
+</p>
+<pre>
+$ vercel ls
+
+  Age   Project                       Deployment                      Status   Environment
+  --    educampus-gestion-cursos      educampus-gestion-cursos...     Ready    Production
+</pre>
+<p class="pie-figura">Figura 13. Estado del despliegue de producción reportado por la CLI de Vercel.</p>
+
+<p>
+  La verificación funcional de la API en producción, ejecutada sobre la URL publicada, confirmó el
+  comportamiento esperado de cada operación y del control de acceso por rol:
+</p>
+<pre>
+GET    /api/cursos            sin token    -> 401  {"message":"Token requerido"}
+POST   /api/auth/login        admin        -> 200  token JWT emitido
+GET    /api/auth/verify       admin        -> 200  {"rol":"admin"}
+POST   /api/cursos            admin        -> 201  "Curso creado correctamente"
+PUT    /api/cursos/:id        admin        -> 200  "Curso actualizado correctamente"
+DELETE /api/cursos/:id        admin        -> 200  "Curso eliminado correctamente"
+POST   /api/cursos            datos malos  -> 422  {"errores":{...}}
+DELETE /api/cursos/:id        invitado     -> 403  "Tu rol no tiene permiso..."
+GET    /api/cursos            token falso  -> 401  "Token invalido o expirado"
+</pre>
+<p class="pie-figura">Figura 14. Verificación de los códigos de respuesta de la API en producción.</p>
+
+<h2>7.4 Credenciales de acceso</h2>
+<table>
+  <thead><tr><th style="width:25%">Usuario</th><th style="width:25%">Contraseña</th><th>Rol y permisos</th></tr></thead>
+  <tbody>
+    <tr><td>admin</td><td>admin123</td><td>Administrador. Visualiza, crea, modifica y elimina registros.</td></tr>
+    <tr><td>invitado</td><td>invitado123</td><td>Invitado. Únicamente visualiza registros.</td></tr>
+  </tbody>
+</table>
+
+<h2>7.5 Optimización para motores de búsqueda</h2>
+<table>
+  <thead><tr><th style="width:30%">Elemento</th><th>Implementación</th></tr></thead>
+  <tbody>
+    <tr><td>Título dinámico</td><td>El componente <code>Seo</code> actualiza <code>document.title</code> en cada cambio de página.</td></tr>
+    <tr><td>Meta description</td><td>Descripción propia por página, además de la declarada en <code>index.html</code>.</td></tr>
+    <tr><td>Open Graph</td><td>og:type, og:site_name, og:title, og:description, og:url, og:image y og:locale.</td></tr>
+    <tr><td>Twitter Card</td><td>summary_large_image con título, descripción e imagen.</td></tr>
+    <tr><td>HTML semántico</td><td>header, nav, main, section, article, aside, footer, address, listas de definición y tablas con caption y scope.</td></tr>
+    <tr><td>Atributo ALT</td><td>Las cuatro imágenes informativas describen su contenido; las decorativas se marcan con <code>aria-hidden</code>.</td></tr>
+    <tr><td>Enlace canónico</td><td>Se actualiza junto con el resto de los metadatos de cada página.</td></tr>
+    <tr><td>Rutas privadas</td><td>Las páginas del panel se marcan con <code>noindex, nofollow</code> y se excluyen en <code>robots.txt</code>.</td></tr>
+    <tr><td>Mapa del sitio</td><td>Archivo <code>sitemap.xml</code> con las rutas públicas.</td></tr>
+  </tbody>
+</table>
+
+<h2>7.6 Diseño responsivo y accesibilidad</h2>
+<p>
+  La interfaz se adapta mediante consultas de medios en varios puntos de corte. Por debajo de 900
+  píxeles, el menú lateral del panel pasa de disposición en columna a disposición horizontal y el
+  menú público se convierte en desplegable; por debajo de 620 píxeles, las rejillas de tarjetas y los
+  formularios de dos columnas se reorganizan en una sola columna. Las tablas se desplazan
+  horizontalmente dentro de su propio contenedor, de modo que la página nunca produce desplazamiento
+  lateral.
+</p>
+<p>
+  En materia de accesibilidad se aplicaron: etiquetas asociadas a todos los controles, foco visible
+  mediante <code>:focus-visible</code> en cada elemento interactivo, enlace de salto al contenido
+  principal, regiones <code>aria-live</code> para los mensajes dinámicos, atributos
+  <code>aria-invalid</code> y <code>aria-describedby</code> en los campos con error, texto
+  alternativo en las imágenes, contraste suficiente entre texto y fondo, y respeto por la preferencia
+  <code>prefers-reduced-motion</code> del sistema operativo.
+</p>
+
+<!-- ============== 8. CONCLUSIONES ============== -->
+<h1 class="salto">8. Conclusiones</h1>
+<p>
+  El desarrollo de EduCampus permitió integrar en un solo producto los contenidos trabajados a lo
+  largo de la asignatura. El resultado es una aplicación funcional, desplegada y verificable, que
+  cubre el ciclo completo de gestión de cursos, estudiantes e inscripciones.
+</p>
+<p>
+  La separación en capas resultó determinante para la mantenibilidad del proyecto. Aislar el acceso a
+  la red en la carpeta <code>services/</code> hizo que ningún componente conociera detalles de Axios
+  ni de las rutas de la API: modificar la dirección base del servidor o la forma de una respuesta
+  afecta únicamente a un archivo. De manera equivalente, concentrar los controles de formulario en
+  una familia de componentes comunes permitió que las mejoras de accesibilidad se aplicaran de una
+  sola vez a todos los formularios del sistema.
+</p>
+<p>
+  El uso de TypeScript aportó un valor que se percibe durante el desarrollo más que en el resultado
+  final. Tipar las respuestas de la API y las propiedades de cada componente convirtió en errores de
+  compilación varios fallos que, de otro modo, se habrían manifestado como pantallas en blanco en
+  tiempo de ejecución.
+</p>
+<p>
+  Respecto de la seguridad, el ejercicio evidenció la diferencia entre ocultar una opción y
+  prohibirla. Un botón que no se renderiza mejora la experiencia del usuario, pero no impide que
+  alguien envíe una petición directamente a la API. Por ese motivo, cada ruta de escritura verifica
+  el token y el rol en el servidor, y las validaciones del cliente se repiten allí antes de modificar
+  cualquier dato.
+</p>
+<p>
+  Como limitación conocida, el almacén de datos reside en la memoria de la instancia serverless: las
+  operaciones de escritura son reales durante la sesión de trabajo, pero los datos regresan a su
+  estado inicial cuando la plataforma recicla la instancia por inactividad. La capa de acceso a datos
+  se diseñó como un módulo independiente precisamente para que su sustitución por una base de datos
+  persistente —PostgreSQL o MySQL— no requiera modificar las rutas, los servicios ni los componentes.
+</p>
+<p>
+  Entre las líneas de trabajo futuro se identifican la incorporación de una base de datos
+  persistente, la administración de usuarios desde la propia interfaz, la renovación automática del
+  token antes de su expiración, la exportación de reportes de inscripciones y la incorporación de
+  pruebas automatizadas sobre la capa de servicios y las reglas de validación.
+</p>
+
+</body>
+</html>
