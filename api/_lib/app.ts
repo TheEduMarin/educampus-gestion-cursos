@@ -13,6 +13,13 @@ export const app = express();
 app.use(cors());
 app.use(express.json());
 
+/**
+ * Las rutas se declaran sin el prefijo /api y el router se monta dos veces
+ * (en "/api" y en la raiz). Asi el codigo funciona tanto si la reescritura de
+ * Vercel conserva la ruta original como si la recorta.
+ */
+const router = express.Router();
+
 const MODALIDADES = ["Presencial", "Virtual", "Híbrido"] as const;
 const ESTADOS = ["Pendiente", "Confirmada", "Anulada"] as const;
 
@@ -24,7 +31,7 @@ const error422 = (res: Response, errores: Record<string, string>) =>
 /* AUTENTICACION                                                       */
 /* ------------------------------------------------------------------ */
 
-app.post("/api/auth/login", (req, res) => {
+router.post("/auth/login", (req, res) => {
   const errores: v.ErroresValidacion = {};
   const usuario = v.texto(req.body?.usuario, "usuario", 4, 50, errores);
   const password = v.texto(req.body?.password, "password", 6, 60, errores);
@@ -47,11 +54,11 @@ app.post("/api/auth/login", (req, res) => {
   return res.json({ success: true, token: firmarToken(publico), user: publico });
 });
 
-app.get("/api/auth/verify", requiereAuth, (req: RequestAutenticado, res) =>
+router.get("/auth/verify", requiereAuth, (req: RequestAutenticado, res) =>
   res.json({ success: true, user: req.usuario })
 );
 
-app.post("/api/auth/logout", requiereAuth, (_req, res) =>
+router.post("/auth/logout", requiereAuth, (_req, res) =>
   res.json({ success: true, message: "Sesion cerrada correctamente" })
 );
 
@@ -81,23 +88,23 @@ function leerCurso(body: unknown): { datos: Omit<Curso, "id">; errores: v.Errore
 }
 
 // Catalogo publico: la landing muestra cursos sin necesidad de token.
-app.get("/api/cursos/publicos", (_req, res) =>
+router.get("/cursos/publicos", (_req, res) =>
   res.json({ success: true, cursos: db.cursos.filter((c) => c.publicado) })
 );
 
 // GET - cualquier rol autenticado puede visualizar.
-app.get("/api/cursos", requiereAuth, (_req, res) =>
+router.get("/cursos", requiereAuth, (_req, res) =>
   res.json({ success: true, total: db.cursos.length, cursos: db.cursos })
 );
 
-app.get("/api/cursos/:id", requiereAuth, (req, res) => {
+router.get("/cursos/:id", requiereAuth, (req, res) => {
   const curso = db.cursos.find((c) => c.id === Number(req.params.id));
   if (!curso) return res.status(404).json({ success: false, message: "Curso no encontrado" });
   return res.json({ success: true, curso });
 });
 
 // POST - solo admin.
-app.post("/api/cursos", requiereAuth, requiereRol("admin"), (req, res) => {
+router.post("/cursos", requiereAuth, requiereRol("admin"), (req, res) => {
   const { datos, errores } = leerCurso(req.body);
   if (Object.keys(errores).length) return error422(res, errores);
 
@@ -108,7 +115,7 @@ app.post("/api/cursos", requiereAuth, requiereRol("admin"), (req, res) => {
 });
 
 // PUT - solo admin.
-app.put("/api/cursos/:id", requiereAuth, requiereRol("admin"), (req, res) => {
+router.put("/cursos/:id", requiereAuth, requiereRol("admin"), (req, res) => {
   const indice = db.cursos.findIndex((c) => c.id === Number(req.params.id));
   if (indice === -1) return res.status(404).json({ success: false, message: "Curso no encontrado" });
 
@@ -121,7 +128,7 @@ app.put("/api/cursos/:id", requiereAuth, requiereRol("admin"), (req, res) => {
 });
 
 // DELETE - solo admin. Arrastra las inscripciones asociadas.
-app.delete("/api/cursos/:id", requiereAuth, requiereRol("admin"), (req, res) => {
+router.delete("/cursos/:id", requiereAuth, requiereRol("admin"), (req, res) => {
   const id = Number(req.params.id);
   const indice = db.cursos.findIndex((c) => c.id === id);
   if (indice === -1) return res.status(404).json({ success: false, message: "Curso no encontrado" });
@@ -151,11 +158,11 @@ function leerEstudiante(body: unknown) {
   return { datos, errores };
 }
 
-app.get("/api/estudiantes", requiereAuth, (_req, res) =>
+router.get("/estudiantes", requiereAuth, (_req, res) =>
   res.json({ success: true, total: db.estudiantes.length, estudiantes: db.estudiantes })
 );
 
-app.post("/api/estudiantes", requiereAuth, requiereRol("admin"), (req, res) => {
+router.post("/estudiantes", requiereAuth, requiereRol("admin"), (req, res) => {
   const { datos, errores } = leerEstudiante(req.body);
 
   if (db.estudiantes.some((e) => e.email === datos.email)) {
@@ -169,7 +176,7 @@ app.post("/api/estudiantes", requiereAuth, requiereRol("admin"), (req, res) => {
   return res.status(201).json({ success: true, message: "Estudiante registrado correctamente", estudiante });
 });
 
-app.put("/api/estudiantes/:id", requiereAuth, requiereRol("admin"), (req, res) => {
+router.put("/estudiantes/:id", requiereAuth, requiereRol("admin"), (req, res) => {
   const id = Number(req.params.id);
   const indice = db.estudiantes.findIndex((e) => e.id === id);
   if (indice === -1) return res.status(404).json({ success: false, message: "Estudiante no encontrado" });
@@ -186,7 +193,7 @@ app.put("/api/estudiantes/:id", requiereAuth, requiereRol("admin"), (req, res) =
   return res.json({ success: true, message: "Estudiante actualizado correctamente", estudiante: db.estudiantes[indice] });
 });
 
-app.delete("/api/estudiantes/:id", requiereAuth, requiereRol("admin"), (req, res) => {
+router.delete("/estudiantes/:id", requiereAuth, requiereRol("admin"), (req, res) => {
   const id = Number(req.params.id);
   const indice = db.estudiantes.findIndex((e) => e.id === id);
   if (indice === -1) return res.status(404).json({ success: false, message: "Estudiante no encontrado" });
@@ -222,11 +229,11 @@ function leerInscripcion(body: unknown) {
   return { datos, errores };
 }
 
-app.get("/api/inscripciones", requiereAuth, (_req, res) =>
+router.get("/inscripciones", requiereAuth, (_req, res) =>
   res.json({ success: true, total: db.inscripciones.length, inscripciones: db.inscripciones })
 );
 
-app.post("/api/inscripciones", requiereAuth, requiereRol("admin"), (req, res) => {
+router.post("/inscripciones", requiereAuth, requiereRol("admin"), (req, res) => {
   const { datos, errores } = leerInscripcion(req.body);
 
   const duplicada = db.inscripciones.some(
@@ -248,7 +255,7 @@ app.post("/api/inscripciones", requiereAuth, requiereRol("admin"), (req, res) =>
   return res.status(201).json({ success: true, message: "Inscripcion registrada correctamente", inscripcion });
 });
 
-app.put("/api/inscripciones/:id", requiereAuth, requiereRol("admin"), (req, res) => {
+router.put("/inscripciones/:id", requiereAuth, requiereRol("admin"), (req, res) => {
   const id = Number(req.params.id);
   const indice = db.inscripciones.findIndex((i) => i.id === id);
   if (indice === -1) return res.status(404).json({ success: false, message: "Inscripcion no encontrada" });
@@ -261,7 +268,7 @@ app.put("/api/inscripciones/:id", requiereAuth, requiereRol("admin"), (req, res)
   return res.json({ success: true, message: "Inscripcion actualizada correctamente", inscripcion: db.inscripciones[indice] });
 });
 
-app.delete("/api/inscripciones/:id", requiereAuth, requiereRol("admin"), (req, res) => {
+router.delete("/inscripciones/:id", requiereAuth, requiereRol("admin"), (req, res) => {
   const indice = db.inscripciones.findIndex((i) => i.id === Number(req.params.id));
   if (indice === -1) return res.status(404).json({ success: false, message: "Inscripcion no encontrada" });
 
@@ -272,6 +279,9 @@ app.delete("/api/inscripciones/:id", requiereAuth, requiereRol("admin"), (req, r
 
 /* ------------------------------------------------------------------ */
 
-app.use("/api", (_req, res) => res.status(404).json({ success: false, message: "Recurso no encontrado" }));
+router.use((_req, res) => res.status(404).json({ success: false, message: "Recurso no encontrado" }));
+
+app.use("/api", router);
+app.use("/", router);
 
 export default app;
