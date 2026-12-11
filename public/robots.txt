@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /$
+Allow: /login
+Disallow: /panel
+
+Sitemap: /sitemap.xml

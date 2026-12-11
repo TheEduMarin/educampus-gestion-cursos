@@ -1,0 +1,108 @@
+/* ==========================================================================
+   Sistema de diseno compartido por la landing y el panel de administracion.
+   Un unico juego de tokens garantiza coherencia visual en toda la aplicacion.
+   ========================================================================== */
+
+:root {
+  --brand-50: #eef4ff;
+  --brand-100: #d9e6ff;
+  --brand-300: #8fb4ff;
+  --brand-500: #2f6bff;
+  --brand-600: #1d4ed8;
+  --brand-700: #1a3fa8;
+  --brand-900: #10224f;
+
+  --accent-500: #f59e0b;
+  --accent-600: #b45309;
+
+  --ok-50: #e9f8f0;
+  --ok-600: #0f7a4f;
+  --warn-50: #fff6e6;
+  --warn-700: #92600a;
+  --danger-50: #fdeeee;
+  --danger-500: #d93838;
+  --danger-600: #b42121;
+
+  --ink-900: #0d1526;
+  --ink-700: #243049;
+  --ink-600: #3c4a66;
+
+  --texto: #16203a;
+  --texto-suave: #55617a;
+  --borde: #dde3ee;
+  --fondo: #f5f7fc;
+  --superficie: #ffffff;
+
+  --radio: 14px;
+  --radio-sm: 9px;
+  --sombra-sm: 0 1px 2px rgba(16, 34, 79, 0.06), 0 1px 3px rgba(16, 34, 79, 0.08);
+  --sombra: 0 10px 30px rgba(16, 34, 79, 0.1);
+  --contenedor: 1160px;
+  --cabecera: 68px;
+
+  --fuente: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--fuente);
+  color: var(--texto);
+  background: var(--fondo);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 { line-height: 1.2; margin: 0 0 0.5rem; color: var(--ink-900); font-weight: 700; }
+h1 { font-size: clamp(2rem, 1.3rem + 2.6vw, 3.1rem); letter-spacing: -0.02em; }
+h2 { font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.1rem); letter-spacing: -0.015em; }
+h3 { font-size: 1.15rem; }
+p  { margin: 0 0 1rem; }
+a  { color: var(--brand-600); }
+
+img { max-width: 100%; display: block; }
+
+.contenedor {
+  width: 100%;
+  max-width: var(--contenedor);
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+.visualmente-oculto {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Foco visible en todos los elementos interactivos (accesibilidad). */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid var(--brand-500);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.saltar-al-contenido {
+  position: absolute;
+  left: 50%;
+  transform: translate(-50%, -140%);
+  z-index: 100;
+  background: var(--brand-600);
+  color: #fff;
+  padding: 0.6rem 1.1rem;
+  border-radius: 0 0 var(--radio-sm) var(--radio-sm);
+  transition: transform 0.18s ease;
+}
+.saltar-al-contenido:focus { transform: translate(-50%, 0); }

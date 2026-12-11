@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 420" width="520" height="420" role="img" aria-label="Panel de gestion academica">
+  <defs>
+    <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2f6bff"/><stop offset="1" stop-color="#1a3fa8"/>
+    </linearGradient>
+    <linearGradient id="g2" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f59e0b"/><stop offset="1" stop-color="#fbbf24"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="36" y="48" width="448" height="312" rx="18" fill="#ffffff"/>
+  <rect x="36" y="48" width="448" height="44" rx="18" fill="#10224f"/>
+  <rect x="36" y="78" width="448" height="14" fill="#10224f"/>
+  <circle cx="60" cy="70" r="5" fill="#f87171"/><circle cx="78" cy="70" r="5" fill="#fbbf24"/><circle cx="96" cy="70" r="5" fill="#4ade80"/>
+
+  <rect x="52" y="108" width="120" height="236" rx="12" fill="#10224f"/>
+  <rect x="66" y="126" width="92" height="12" rx="6" fill="url(#g2)"/>
+  <rect x="66" y="156" width="92" height="10" rx="5" fill="#ffffff" opacity=".85"/>
+  <rect x="66" y="178" width="76" height="10" rx="5" fill="#ffffff" opacity=".45"/>
+  <rect x="66" y="200" width="84" height="10" rx="5" fill="#ffffff" opacity=".45"/>
+  <rect x="66" y="222" width="70" height="10" rx="5" fill="#ffffff" opacity=".45"/>
+
+  <rect x="188" y="108" width="88" height="62" rx="11" fill="#eef4ff"/>
+  <rect x="202" y="124" width="42" height="16" rx="5" fill="url(#g1)"/>
+  <rect x="202" y="148" width="58" height="8" rx="4" fill="#8fb4ff"/>
+  <rect x="288" y="108" width="88" height="62" rx="11" fill="#eef4ff"/>
+  <rect x="302" y="124" width="36" height="16" rx="5" fill="url(#g1)"/>
+  <rect x="302" y="148" width="58" height="8" rx="4" fill="#8fb4ff"/>
+  <rect x="388" y="108" width="80" height="62" rx="11" fill="#fff6e6"/>
+  <rect x="402" y="124" width="34" height="16" rx="5" fill="#b45309"/>
+  <rect x="402" y="148" width="52" height="8" rx="4" fill="#fbbf24"/>
+
+  <rect x="188" y="186" width="280" height="158" rx="12" fill="#f5f7fc"/>
+  <rect x="202" y="202" width="252" height="22" rx="6" fill="#dde3ee"/>
+  <rect x="202" y="236" width="252" height="18" rx="5" fill="#ffffff"/>
+  <rect x="202" y="262" width="252" height="18" rx="5" fill="#ffffff"/>
+  <rect x="202" y="288" width="252" height="18" rx="5" fill="#ffffff"/>
+  <rect x="202" y="314" width="252" height="18" rx="5" fill="#ffffff"/>
+  <rect x="212" y="241" width="78" height="8" rx="4" fill="#8fb4ff"/>
+  <rect x="212" y="267" width="96" height="8" rx="4" fill="#8fb4ff"/>
+  <rect x="212" y="293" width="64" height="8" rx="4" fill="#8fb4ff"/>
+  <rect x="212" y="319" width="88" height="8" rx="4" fill="#8fb4ff"/>
+  <rect x="412" y="239" width="34" height="12" rx="6" fill="#0f7a4f" opacity=".2"/>
+  <rect x="412" y="265" width="34" height="12" rx="6" fill="#b45309" opacity=".25"/>
+  <rect x="412" y="291" width="34" height="12" rx="6" fill="#0f7a4f" opacity=".2"/>
+  <rect x="412" y="317" width="34" height="12" rx="6" fill="#0f7a4f" opacity=".2"/>
+
+  <circle cx="452" cy="86" r="30" fill="url(#g2)" opacity=".9"/>
+  <path d="M438 86l9 9 19-19" stroke="#10224f" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
