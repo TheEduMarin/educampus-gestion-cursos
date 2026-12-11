@@ -5,6 +5,8 @@ Proyecto final de **Tecnologías Web II (SIS-215)** — Rubro asignado **N.º 3:
 
 **Autor:** Eduardo Marín Espinoza
 
+**Aplicación desplegada:** https://educampus-gestion-cursos.vercel.app
+
 ---
 
 ## Stack
